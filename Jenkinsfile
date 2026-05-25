@@ -60,7 +60,7 @@ pipeline {
             emailext(
                 subject: "SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
                 body: "Build Successful!\n\nProject: ${JOB_NAME}\nBuild Number: ${BUILD_NUMBER}\nBuild URL: ${BUILD_URL}",
-                to: "chetangowda@gmail.com"
+                to: "chetangowda212@gmail.com"
             )
         }
 

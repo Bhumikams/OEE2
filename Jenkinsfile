@@ -56,20 +56,24 @@ pipeline {
 
     post {
 
-        success {
-            emailext(
-                subject: "SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
-                body: "Build Successful!\n\nProject: ${JOB_NAME}\nBuild Number: ${BUILD_NUMBER}\nBuild URL: ${BUILD_URL}",
-                to: "chetangowda212@gmail.com"
-            )
-        }
+    success {
+        echo 'SUCCESS BLOCK EXECUTED'
 
-        failure {
-            emailext(
-                subject: "FAILED: ${JOB_NAME} #${BUILD_NUMBER}",
-                body: "Build Failed!\n\nProject: ${JOB_NAME}\nBuild Number: ${BUILD_NUMBER}\nBuild URL: ${BUILD_URL}",
-                to: "chetangowda212@gmail.com"
-            )
-        }
+        emailext(
+            subject: "SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
+            body: "Build Successful!\n\nProject: ${JOB_NAME}\nBuild Number: ${BUILD_NUMBER}\nBuild URL: ${BUILD_URL}",
+            to: "chetangowda212@gmail.com"
+        )
     }
+
+    failure {
+        echo 'FAILURE BLOCK EXECUTED'
+
+        emailext(
+            subject: "FAILED: ${JOB_NAME} #${BUILD_NUMBER}",
+            body: "Build Failed!\n\nProject: ${JOB_NAME}\nBuild Number: ${BUILD_NUMBER}\nBuild URL: ${BUILD_URL}",
+            to: "chetangowda212@gmail.com"
+        )
+    }
+}
 }
